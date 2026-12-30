@@ -1,0 +1,569 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-glow: #93c5fd;
+  --accent-deep: #2563eb;
+  --accent-fill: rgba(59, 130, 246, 0.1);
+
+  --gutter: 20px;
+  --header: 64px;
+  --dock: 84px;
+}
+@media (width >= 48rem) {
+  :root {
+    --gutter: 40px;
+    --header: 72px;
+  }
+}
+@media (width >= 80rem) {
+  :root {
+    --gutter: 56px;
+  }
+}
+
+@theme {
+  --color-canvas: #050506;
+  --color-surface: #0d0d0f;
+  --color-raised: #121214;
+  --color-glass: #161619;
+  --color-panel: #19191c;
+  --color-panel-2: #1e1e22;
+  --color-ink: #f6f4f0;
+  --color-muted: #aba9a6;
+  --color-faint: #878583;
+  --color-line: #26262a;
+  --color-line-strong: #3f3f45;
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-fill: var(--accent-fill);
+
+  --font-display: 'Geologica', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-timing-function: var(--ease-studio);
+  --default-transition-duration: 300ms;
+}
+
+/* ------------------------------------------------------------------ base */
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    /* The rule on top of a section lands exactly on the rule under the header. */
+    scroll-padding-top: calc(var(--header) - 1px);
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-line-strong) var(--color-canvas);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--color-canvas);
+  }
+}
+
+/* ------------------------------------------------------------------ building blocks */
+
+@layer components {
+  /* Page column with 1px rules at both edges, like a drawing sheet. */
+  .sheet {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-title {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .data {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    font-variant-ligatures: none;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-raised);
+    color: var(--color-ink);
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 300ms var(--ease-studio),
+      border-color 300ms var(--ease-studio),
+      transform 300ms var(--ease-studio);
+  }
+  .btn:hover {
+    background: var(--color-panel-2);
+    border-color: var(--color-line-strong);
+  }
+  .btn:active {
+    transform: scale(0.975);
+  }
+  .btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--color-canvas);
+    font-weight: 650;
+  }
+  .btn-primary:hover {
+    border-color: var(--accent-hover);
+    background: var(--accent-hover);
+  }
+  .btn-small {
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+  }
+  /* Text link whose blue rule draws itself on hover. */
+  .link-rule {
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 500ms var(--ease-studio);
+  }
+  .link-rule:hover {
+    background-size: 0 1px;
+    background-position-x: 100%;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.3125rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    transition:
+      border-color 300ms var(--ease-studio),
+      background-color 300ms var(--ease-studio);
+  }
+  a.pill:hover {
+    border-color: var(--accent);
+    background: var(--accent-fill);
+  }
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    background: var(--color-surface);
+    transition:
+      border-color 400ms var(--ease-studio),
+      background-color 400ms var(--ease-studio);
+  }
+  .card:hover {
+    border-color: var(--color-line-strong);
+    background: var(--color-raised);
+  }
+  /* White paper on a black page: slightly dimmed until someone looks at it. */
+  .certificate {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-panel);
+    transition: border-color 400ms var(--ease-studio);
+  }
+  .certificate:hover {
+    border-color: var(--color-line-strong);
+  }
+  .certificate-image {
+    display: block;
+    width: 100%;
+    filter: brightness(0.95);
+    transition:
+      filter 500ms var(--ease-studio),
+      transform 700ms var(--ease-studio);
+  }
+  .group:hover .certificate-image,
+  .group:focus-visible .certificate-image {
+    filter: none;
+  }
+  /*
+   * As large as the column allows. On phones the address breaks before "@", so its longer
+   * half sets the size (10.5 times the letter height); from tablets up it is one line (15.8).
+   */
+  .email-headline {
+    display: inline;
+    font-size: calc((100vw - 2 * var(--gutter)) / 10.5);
+    line-height: 1.28;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+    background: linear-gradient(var(--accent), var(--accent)) 0 96% / 100% 0.055em no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+      color 300ms var(--ease-studio),
+      background-size 700ms var(--ease-studio);
+  }
+  .email-headline > span {
+    white-space: nowrap;
+  }
+  @media (width >= 48rem) {
+    .email-headline {
+      font-size: min(5.25rem, calc((100vw - 2 * var(--gutter) - 16px) / 15.8));
+    }
+  }
+  .email-headline:hover {
+    color: var(--accent);
+  }
+  .ambient {
+    background: radial-gradient(circle, rgb(246 244 240 / 0.15) 0.7px, transparent 1.1px) 0 0 / 46px 46px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Small cross where a section rule meets the page edge. */
+  .mark {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background:
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--color-line-strong), var(--color-line-strong)) 0 50% / 100% 1px no-repeat;
+  }
+}
+
+/* ------------------------------------------------------------------ hero */
+
+@layer components {
+  .hero {
+    container-type: inline-size;
+    position: relative;
+  }
+  /* The name fills the column: sizes are fractions of the column width. */
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 750;
+    letter-spacing: -0.055em;
+    line-height: 0.86;
+    font-size: 18.1cqw;
+    margin-left: -0.05em;
+  }
+  .hero-stage {
+    position: relative;
+    height: min(94cqw, 56svh);
+    min-height: 300px;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .portrait {
+    --portrait-height: 116%;
+    position: absolute;
+    left: 50%;
+    bottom: -20%;
+    height: var(--portrait-height);
+    aspect-ratio: 1360 / 1100;
+    transform: translateX(-50%);
+  }
+  @media (width >= 48rem) {
+    .hero-name {
+      font-size: 11.6cqw;
+      white-space: nowrap;
+    }
+    .hero-name:lang(az) {
+      font-size: 12.3cqw;
+    }
+    .hero-stage {
+      /* Whatever the first screen has left after the name, the counters and the buttons. */
+      height: clamp(320px, calc(100svh - 24.5rem), 640px);
+      margin-inline: 0;
+    }
+    .portrait {
+      --portrait-height: 112%;
+      left: 65%;
+      bottom: -16%;
+    }
+  }
+
+  .portrait-glow {
+    position: absolute;
+    inset: -34% -22% -8%;
+    background:
+      radial-gradient(38% 42% at 56% 48%, rgba(59, 130, 246, 0.42), transparent 100%),
+      radial-gradient(50% 54% at 50% 52%, rgba(37, 99, 235, 0.34), transparent 100%);
+  }
+  @media (width >= 48rem) {
+    .portrait-glow {
+      animation: breathe 7s ease-in-out infinite;
+    }
+  }
+  .portrait-aura {
+    position: absolute;
+    /* The drawing extends 260 units past the photo on every side. */
+    left: calc(-260 / 1360 * 100%);
+    top: calc(-260 / 1100 * 100%);
+    width: calc(1880 / 1360 * 100%);
+    max-width: none;
+    -webkit-mask-image: linear-gradient(#000 58%, transparent 82%);
+    mask-image: linear-gradient(#000 58%, transparent 82%);
+  }
+  .portrait-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(#000 56%, transparent 93%);
+    mask-image: linear-gradient(#000 56%, transparent 93%);
+  }
+
+  /* A photo that still has its background: fade it out on every side. */
+  .portrait-photo-soft {
+    object-fit: cover;
+    -webkit-mask-image: radial-gradient(42% 46% at 50% 47%, #000 42%, transparent 100%);
+    mask-image: radial-gradient(42% 46% at 50% 47%, #000 42%, transparent 100%);
+  }
+
+  .enter-name > span {
+    display: inline-block;
+    animation: enter-name 1100ms var(--ease-studio) both;
+  }
+  .enter-name > span:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .enter-portrait {
+    animation: enter-portrait 1500ms var(--ease-studio) both;
+  }
+  .enter-aura {
+    animation: enter-aura 1900ms var(--ease-studio) 120ms both;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.78;
+    transform: scale(1.04);
+  }
+}
+@keyframes enter-name {
+  from {
+    transform: translateY(0.32em);
+    clip-path: inset(0 -0.1em 100% -0.1em);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-0.2em -0.1em -0.3em -0.1em);
+  }
+}
+@keyframes enter-portrait {
+  from {
+    transform: translateY(26px) scale(1.035);
+  }
+}
+@keyframes enter-aura {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+/* ------------------------------------------------------------------ 3 x 3 logo mark */
+
+@layer components {
+  .pixel-mark {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    width: 24px;
+    height: 24px;
+  }
+  .pixel-mark i {
+    position: relative;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .pixel-mark i::after {
+    content: '';
+    position: absolute;
+    inset: -0.5px;
+    border-radius: inherit;
+    background: var(--accent);
+    opacity: 0;
+    animation: pixel-step 4.8s linear infinite;
+    animation-delay: calc(var(--n) * 90ms);
+  }
+  a:hover .pixel-mark i::after {
+    animation-duration: 1.2s;
+  }
+}
+/* A blue step travels through the letter "b", then the mark rests. */
+@keyframes pixel-step {
+  0%,
+  9%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  3% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ------------------------------------------------------------------ status dot */
+
+@layer components {
+  .pulse-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    animation: pulse-ring 2.4s var(--ease-studio) infinite;
+  }
+}
+@keyframes pulse-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+/* ------------------------------------------------------------------ carousel */
+
+@layer components {
+  .fade-edges {
+    --fade: clamp(20px, 6vw, 96px);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--fade),
+      #000 calc(100% - var(--fade)),
+      transparent
+    );
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+}
+
+/* ------------------------------------------------------------------ isometric cubes */
+
+@layer components {
+  .cube {
+    transition: transform 500ms var(--ease-studio);
+  }
+  .cube[data-lift='true'] {
+    transform: translateY(-9px);
+  }
+  .cube-in {
+    animation: cube-in 700ms var(--ease-studio) both;
+    animation-delay: calc(var(--n) * 110ms);
+  }
+}
+@keyframes cube-in {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+
+/* ------------------------------------------------------------------ drawings */
+
+@layer components {
+  .flow {
+    stroke-dasharray: 5 7;
+    animation: flow 1.4s linear infinite;
+  }
+  .ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping 2.6s var(--ease-studio) infinite;
+  }
+}
+/* Nothing inside a row moves while the row is off screen. */
+[data-resting] :is(.flow, .ping) {
+  animation-play-state: paused;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  80%,
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* ------------------------------------------------------------------ calm mode */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
