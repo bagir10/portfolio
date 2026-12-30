@@ -297,10 +297,10 @@
     margin-inline: calc(var(--gutter) * -1);
   }
   .portrait {
-    --portrait-height: 116%;
+    --portrait-height: 110%;
     position: absolute;
     left: 50%;
-    bottom: -20%;
+    bottom: -8%;
     height: var(--portrait-height);
     aspect-ratio: 1360 / 1100;
     transform: translateX(-50%);
@@ -315,13 +315,13 @@
     }
     .hero-stage {
       /* Whatever the first screen has left after the name, the counters and the buttons. */
-      height: clamp(320px, calc(100svh - 24.5rem), 640px);
+      height: clamp(360px, calc(100svh - 24rem), 640px);
       margin-inline: 0;
     }
     .portrait {
-      --portrait-height: 112%;
+      --portrait-height: 108%;
       left: 65%;
-      bottom: -16%;
+      bottom: -4%;
     }
   }
 

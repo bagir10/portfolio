@@ -43,13 +43,13 @@ export function Overview() {
               <Portrait />
             </div>
 
-            <h1 id="hero-name" className="hero-name enter-name relative z-10 -mt-[0.5em] text-ink md:-mt-[0.7em]">
+            <h1 id="hero-name" className="hero-name enter-name relative z-10 -mt-[0.22em] text-ink md:-mt-[0.28em]">
               <span className="block md:inline-block">{first}</span>{' '}
               <span className="block md:inline-block">{last}</span>
             </h1>
 
             {/* On wide screens this block sits over the stage, just above the letters of the name. */}
-            <div className="relative z-10 mt-7 md:col-start-1 md:row-start-1 md:mt-0 md:max-w-[33cqw] md:self-end md:[@media(max-height:800px)]:max-w-[41cqw] md:pb-[calc(8.6cqw+clamp(0.75rem,5.5svh,4.5rem))]">
+            <div className="relative z-10 mt-7 md:col-start-1 md:row-start-1 md:mt-0 md:max-w-[33cqw] md:self-end md:[@media(max-height:800px)]:max-w-[41cqw] md:pb-[calc(4.5cqw+clamp(0.75rem,4svh,3.5rem))]">
               <p className="inline-flex items-center gap-3 rounded-full border border-line bg-surface/70 py-2 pr-4 pl-3.5 text-[0.9375rem] font-medium backdrop-blur">
                 <span className="pulse-dot" aria-hidden="true" />
                 {pick(profile.availability)}
