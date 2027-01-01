@@ -56,8 +56,8 @@ export const ui = {
   },
   coursesTitle: { en: 'Courses', az: 'Kurslar' },
   coursesIntro: {
-    en: 'Google and Türkiye Yapay Zeka Akademisi, each with its certificate.',
-    az: 'Google və Türkiye Yapay Zeka Akademisi kursları, hər biri sertifikatı ilə.',
+    en: 'Google, Türkiye Yapay Zeka Akademisi and MathWorks, each with its certificate.',
+    az: 'Google, Türkiye Yapay Zeka Akademisi və MathWorks kursları, hər biri sertifikatı ilə.',
   },
   skillsTitle: { en: 'Skills', az: 'Bacarıqlar' },
   skillsIntro: {

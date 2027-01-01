@@ -166,7 +166,7 @@ export const skills: Skill[] = [
       en: 'Course certificate from Türkiye Yapay Zeka Akademisi.',
       az: 'Türkiye Yapay Zeka Akademisinin kurs sertifikatı.',
     },
-    sources: ['courses/data-science'],
+    sources: ['courses/data-science', 'courses/matlab-onramp'],
   },
   {
     slug: 'data-structures-algorithms',
@@ -227,7 +227,7 @@ export const skills: Skill[] = [
       en: 'My degree at Karabakh University, tested at the World Robot Championship 2025 with autonomous robot components.',
       az: 'Qarabağ Universitetindəki ixtisasım. World Robot Championship 2025-də avtonom robot hissələri ilə sınaqdan keçib.',
     },
-    sources: ['honors/wrc-2025', 'experience/wrc-2025', 'transcript/overall'],
+    sources: ['honors/wrc-2025', 'experience/wrc-2025', 'transcript/overall', 'courses/matlab-onramp'],
   },
   {
     slug: 'it-essentials-hardware',

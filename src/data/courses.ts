@@ -192,4 +192,23 @@ export const courses: Course[] = [
     skills: ['generative-ai-llms', 'prompt-engineering'],
     ...file('claude', 1.912),
   },
+  {
+    slug: 'matlab-onramp',
+    title: 'MATLAB Onramp',
+    issuer: { en: 'MathWorks Training Services', az: 'MathWorks Training Services' },
+    badge: 'MW',
+    date: '2027-01-01',
+    signedBy: {
+      en: 'Director, Training Services (MathWorks)',
+      az: 'Direktor, Training Services (MathWorks)',
+    },
+    summary: {
+      en: 'Self-paced MATLAB Onramp training course (3 hours 35 minutes), completed 100%.',
+      az: 'Öz sürətli MATLAB Onramp təlim kursu (3 saat 35 dəqiqə), 100% tamamlanıb.',
+    },
+    skills: ['mechatronics-robotics', 'data-science'],
+    image: '/images/certificates/matlab-onramp.jpg',
+    thumb: '/images/certificates/matlab-onramp-800.jpg',
+    ratio: 1.458,
+  },
 ]
