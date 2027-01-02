@@ -100,7 +100,7 @@ export const skills: Skill[] = [
       en: 'Certified by DeepLearning.AI in the course taught by Andrew Ng.',
       az: 'Andrew Ng-nin tədris etdiyi kurs üzrə DeepLearning.AI sertifikatı ilə təsdiqlənib.',
     },
-    sources: ['certifications/neural-networks-deep-learning'],
+    sources: ['certifications/neural-networks-deep-learning', 'courses/machine-learning-onramp'],
   },
   {
     slug: 'python',
@@ -166,7 +166,7 @@ export const skills: Skill[] = [
       en: 'Course certificate from Türkiye Yapay Zeka Akademisi.',
       az: 'Türkiye Yapay Zeka Akademisinin kurs sertifikatı.',
     },
-    sources: ['courses/data-science', 'courses/matlab-onramp'],
+    sources: ['courses/data-science', 'courses/matlab-onramp', 'courses/machine-learning-onramp'],
   },
   {
     slug: 'data-structures-algorithms',

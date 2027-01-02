@@ -39,6 +39,15 @@ const tyza = {
   signedBy: { en: 'Kaan Can Yılmaz, instructor', az: 'Kaan Can Yılmaz, təlimçi' },
 }
 
+const mathworks = {
+  issuer: { en: 'MathWorks Training Services', az: 'MathWorks Training Services' },
+  badge: 'MW',
+  signedBy: {
+    en: 'Director, Training Services (MathWorks)',
+    az: 'Direktor, Training Services (MathWorks)',
+  },
+}
+
 export const courses: Course[] = [
   {
     slug: 'ai-fundamentals',
@@ -195,13 +204,8 @@ export const courses: Course[] = [
   {
     slug: 'matlab-onramp',
     title: 'MATLAB Onramp',
-    issuer: { en: 'MathWorks Training Services', az: 'MathWorks Training Services' },
-    badge: 'MW',
+    ...mathworks,
     date: '2027-01-01',
-    signedBy: {
-      en: 'Director, Training Services (MathWorks)',
-      az: 'Direktor, Training Services (MathWorks)',
-    },
     summary: {
       en: 'Self-paced MATLAB Onramp training course (3 hours 35 minutes), completed 100%.',
       az: 'Öz sürətli MATLAB Onramp təlim kursu (3 saat 35 dəqiqə), 100% tamamlanıb.',
@@ -209,6 +213,20 @@ export const courses: Course[] = [
     skills: ['mechatronics-robotics', 'data-science'],
     image: '/images/certificates/matlab-onramp.jpg',
     thumb: '/images/certificates/matlab-onramp-800.jpg',
+    ratio: 1.458,
+  },
+  {
+    slug: 'machine-learning-onramp',
+    title: 'Machine Learning Onramp',
+    ...mathworks,
+    date: '2027-01-02',
+    summary: {
+      en: 'Self-paced Machine Learning Onramp training course (2 hours), completed 100%.',
+      az: 'Öz sürətli Machine Learning Onramp təlim kursu (2 saat), 100% tamamlanıb.',
+    },
+    skills: ['neural-networks-deep-learning', 'data-science'],
+    image: '/images/certificates/machine-learning-onramp.jpg',
+    thumb: '/images/certificates/machine-learning-onramp-800.jpg',
     ratio: 1.458,
   },
 ]
